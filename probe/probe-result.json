@@ -1,0 +1,314 @@
+{
+ "desktop": {
+  "initial": {
+   "title": "Sixty Bean Café — Coffee with heart | Hyderabad",
+   "scrollW": 1440,
+   "innerW": 1440,
+   "scrollH": 12951,
+   "loaderGone": true,
+   "gsap": true,
+   "lenis": true,
+   "heroSlide": "Sixty Bean, COFFEE\nwith heart.",
+   "imgs": [
+    {
+     "src": "hero.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "beans.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "dark.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "pour.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "cafe.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "people.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "cup.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "beans.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "dark.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "latte.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "cup.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "cafe2.jpg",
+     "ok": false,
+     "w": 0
+    },
+    {
+     "src": "people.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "window.jpg",
+     "ok": false,
+     "w": 0
+    },
+    {
+     "src": "beans.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "cafe.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "pour.jpg",
+     "ok": true,
+     "w": 1600
+    }
+   ],
+   "secs": [
+    {
+     "id": "hero",
+     "top": 0,
+     "h": 900
+    },
+    {
+     "id": "history",
+     "top": 996,
+     "h": 2737
+    },
+    {
+     "id": "cycle",
+     "top": 3733,
+     "h": 3600
+    },
+    {
+     "id": "magazine",
+     "top": 7333,
+     "h": 888
+    },
+    {
+     "id": "culture",
+     "top": 8222,
+     "h": 1097
+    },
+    {
+     "id": "quiz",
+     "top": 9319,
+     "h": 632
+    },
+    {
+     "id": "journal",
+     "top": 9950,
+     "h": 961
+    },
+    {
+     "id": "sustain",
+     "top": 10912,
+     "h": 908
+    },
+    {
+     "id": "cta",
+     "top": 11820,
+     "h": 552
+    }
+   ]
+  },
+  "afterScroll": {
+   "scrollY": 12051,
+   "scrollW": 1440,
+   "innerW": 1440,
+   "activeChapter": "Taste, at last.",
+   "heroSlide": "Sixty Bean, COFFEE\nwith heart.",
+   "loaderGone": true
+  },
+  "quizResult": "SLOW-MORNING MINIMALIST",
+  "errors": []
+ },
+ "mobile": {
+  "initial": {
+   "title": "Sixty Bean Café — Coffee with heart | Hyderabad",
+   "scrollW": 390,
+   "innerW": 390,
+   "scrollH": 14385,
+   "loaderGone": true,
+   "gsap": true,
+   "lenis": true,
+   "heroSlide": "Sixty Bean, COFFEE\nwith heart.",
+   "imgs": [
+    {
+     "src": "hero.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "beans.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "dark.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "pour.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "cafe.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "people.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "cup.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "beans.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "dark.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "latte.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "cup.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "cafe2.jpg",
+     "ok": false,
+     "w": 0
+    },
+    {
+     "src": "people.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "window.jpg",
+     "ok": false,
+     "w": 0
+    },
+    {
+     "src": "beans.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "cafe.jpg",
+     "ok": true,
+     "w": 1600
+    },
+    {
+     "src": "pour.jpg",
+     "ok": true,
+     "w": 1600
+    }
+   ],
+   "secs": [
+    {
+     "id": "hero",
+     "top": 0,
+     "h": 844
+    },
+    {
+     "id": "history",
+     "top": 924,
+     "h": 2714
+    },
+    {
+     "id": "cycle",
+     "top": 3638,
+     "h": 3376
+    },
+    {
+     "id": "magazine",
+     "top": 7014,
+     "h": 1338
+    },
+    {
+     "id": "culture",
+     "top": 8353,
+     "h": 1414
+    },
+    {
+     "id": "quiz",
+     "top": 9767,
+     "h": 477
+    },
+    {
+     "id": "journal",
+     "top": 10244,
+     "h": 1781
+    },
+    {
+     "id": "sustain",
+     "top": 12026,
+     "h": 945
+    },
+    {
+     "id": "cta",
+     "top": 12970,
+     "h": 379
+    }
+   ]
+  },
+  "afterScroll": {
+   "scrollY": 13541,
+   "scrollW": 390,
+   "innerW": 390,
+   "activeChapter": "Taste, at last.",
+   "heroSlide": "Sixty Bean, COFFEE\nwith heart.",
+   "loaderGone": true
+  },
+  "quizResult": "SLOW-MORNING MINIMALIST",
+  "errors": []
+ }
+}
