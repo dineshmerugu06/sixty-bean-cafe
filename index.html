@@ -6,6 +6,7 @@
 <title>Sixty Bean Café — Coffee with heart | Hyderabad</title>
 <meta name="description" content="Sixty Bean Café: sixty years of Hyderabad coffee heritage, culture, sustainability and experiences, from bean to cup, for every coffee lover.">
 <meta name="theme-color" content="#ffe000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2335221A'/%3E%3Ctext x='32' y='43' font-size='28' font-family='Georgia' fill='%23FFD300' text-anchor='middle'%3E60%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="fonts/fonts-local.css">
 <style>
 :root{
@@ -93,18 +94,19 @@ header.scrolled.on-dark{background:rgba(53,34,26,.88);color:var(--creme)}
 .menu-close{position:absolute;top:20px;right:var(--pad);font-size:12px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;background:var(--creme);color:var(--brown);border-radius:999px;padding:12px 22px}
 
 /* ---------- hero ---------- */
-#hero{height:100vh;height:100svh;position:relative;background:var(--brown-9)}
+#hero{position:relative;background:var(--brown-9)}
 .hero-pin{height:300vh}
 .hero-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.hero-media{position:absolute;inset:0;overflow:hidden}
+.hero-media{position:absolute;inset:0;overflow:hidden;will-change:transform}
 .hero-media img{width:100%;height:100%;object-fit:cover;will-change:transform;filter:saturate(.92)}
+.hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
 .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,11,8,.42),rgba(17,11,8,.08) 45%,rgba(17,11,8,.62))}
 .hero-content{position:absolute;inset:0;z-index:2;color:var(--creme);display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(28px,5vh,64px);max-width:1560px;margin:0 auto}
 .hero-kicker{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
 .hero-kicker .label{opacity:.9}
 .hero-slides{position:relative;min-height:1.7em}
-.hero-slide{position:absolute;left:0;top:0;width:100%;opacity:0;visibility:hidden}
-.hero-slide.active{opacity:1;visibility:visible;position:relative}
+.hero-slide{position:absolute;left:0;top:0;width:100%;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease,visibility 0s .7s}
+.hero-slide.active{opacity:1;visibility:visible;position:relative;transform:none;transition:opacity .7s ease,transform .7s ease,visibility 0s 0s}
 .hero-slide .mix-1{font-size:clamp(44px,30px + 3.6vw,92px);color:var(--creme)}
 .hero-slide .mix-1 b{font-family:var(--font-display);font-weight:700;text-transform:uppercase;letter-spacing:-.03em}
 .hero-slide .mix-1 em{color:var(--yellow)}
@@ -149,15 +151,15 @@ header.scrolled.on-dark{background:rgba(53,34,26,.88);color:var(--creme)}
 .cycle-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:clamp(24px,4vh,48px)}
 .cycle-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,90px);align-items:center}
 .cycle-stage{position:relative;min-height:340px}
-.cycle-ch{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(24px)}
-.cycle-ch.active{opacity:1;visibility:visible;transform:none}
+.cycle-ch{position:absolute;inset:0;opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .55s ease,transform .55s ease,visibility 0s .55s}
+.cycle-ch.active{opacity:1;visibility:visible;transform:none;transition:opacity .55s ease,transform .55s ease,visibility 0s 0s}
 .cycle-ch .big-n{font-family:var(--font-display);font-weight:700;font-size:clamp(90px,12vw,170px);line-height:.85;color:transparent;-webkit-text-stroke:1.5px rgba(252,243,237,.5)}
 .cycle-ch h3{font-family:var(--font-mix);font-weight:300;font-size:clamp(40px,4.5vw,72px);line-height:1;margin:6px 0 14px}
 .cycle-ch h3 em{font-style:italic;color:var(--yellow)}
 .cycle-ch p{max-width:46ch;font-size:clamp(15px,1.2vw,18px);opacity:.92}
 .cycle-ch .tag{display:inline-block;margin-top:18px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;border:1px solid rgba(252,243,237,.5);border-radius:999px;padding:8px 16px}
 .cycle-media{position:relative;border-radius:28px;overflow:hidden;aspect-ratio:4/3.4;box-shadow:0 30px 80px rgba(0,0,0,.35)}
-.cycle-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12)}
+.cycle-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.12);transition:opacity .6s ease}
 .cycle-media img.active{opacity:1}
 .cycle-progress{display:flex;gap:0;margin-top:clamp(28px,4vh,44px)}
 .cycle-progress button{flex:1;text-align:left;padding-top:14px;border-top:2px solid rgba(252,243,237,.25);font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:rgba(252,243,237,.6);position:relative}
@@ -324,7 +326,7 @@ window.addEventListener('load',function(){setTimeout(done,350);});
 <!-- HERO -->
 <section class="hero-pin" id="hero" data-theme="dark">
   <div class="hero-sticky">
-    <div class="hero-media"><img id="heroImg" src="images/hero.jpg" alt="Barista pouring steamed milk into a cup of coffee at Sixty Bean Café"></div>
+    <div class="hero-media" id="heroMedia"><video id="heroVideo" poster="images/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="video/hero-pour.webm" type="video/webm"><source src="video/hero-pour.mp4" type="video/mp4"></video><img id="heroImg" src="images/hero.jpg" alt="Barista pouring steamed milk into a cup of coffee at Sixty Bean Café"></div>
     <div class="hero-content">
       <div class="hero-kicker">
         <span class="label">Sixty Bean Café · Hyderabad</span>
@@ -496,7 +498,7 @@ window.addEventListener('load',function(){setTimeout(done,350);});
         <div class="sus-stats">
           <div class="sus-stat" data-reveal><b data-count="100">0</b><span>% of our lots fully traceable to the farm</span></div>
           <div class="sus-stat" data-reveal><b data-count="60">0</b><span>partner farming families across the Western Ghats</span></div>
-          <div class="sus-stat" data-reveal><b data-count="0">0</b><span>single-use plastic in our café since 2024</span></div>
+          <div class="sus-stat" data-reveal><b data-count="100">0</b><span>% single-use plastic eliminated from our café since 2024</span></div>
         </div>
       </div>
       <div class="sus-img" data-reveal><img src="images/pour.jpg" alt="Pouring coffee the slow way, with care" loading="lazy"></div>
@@ -576,6 +578,19 @@ window.addEventListener('load',function(){setTimeout(done,350);});
     sb.textContent = on ? 'SOM: OFF' : 'SOM: ON';
   });
 
+  /* ---------- hero video: real footage; still photo underneath as fallback ---------- */
+  var hv = document.getElementById('heroVideo');
+  if (hv) {
+    if (reduce) { try { hv.pause(); } catch (e) {} hv.style.display = 'none'; }
+    else {
+      var hvOk = false;
+      hv.addEventListener('playing', function(){ hvOk = true; });
+      hv.addEventListener('error', function(){ hv.style.display = 'none'; });
+      var _hp = hv.play(); if (_hp && _hp.catch) _hp.catch(function(){ /* autoplay blocked: still photo shows */ });
+      setTimeout(function(){ if (!hvOk && hv.readyState < 2) hv.style.display = 'none'; }, 4000);
+    }
+  }
+
   /* ---------- marquee: duplicate content for a seamless loop ---------- */
   var mt = document.getElementById('marqueeTrack');
   mt.innerHTML += mt.innerHTML;
@@ -621,9 +636,14 @@ window.addEventListener('load',function(){setTimeout(done,350);});
 
   if (hasGsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
     var lenis = null;
     if (!reduce && typeof window.Lenis !== 'undefined') {
-      lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+      /* Lenis 1.1.14 has no smoothTouch option: touch smoothing is syncTouch.
+         syncTouch:false (the old default) left phone scrolling 100% native,
+         so the site felt static on mobile. syncTouch:true lerps touch scroll
+         through Lenis so ScrollTrigger stays in sync on phone too. */
+      lenis = new Lenis({ duration: 1.15, smoothWheel: true, syncTouch: true, syncTouchLerp: 0.1, touchMultiplier: 1 });
       lenis.on('scroll', ScrollTrigger.update);
       lenis.on('scroll', function(){ if (window.__updateHeaderTheme) window.__updateHeaderTheme(); });
       gsap.ticker.add(function(t){ lenis.raf(t * 1000); });
@@ -664,7 +684,11 @@ window.addEventListener('load',function(){setTimeout(done,350);});
       slides.forEach(function(s,i){ s.classList.toggle('active', i === n); });
       idxEl.textContent = '0' + (n + 1);
     }
-    gsap.fromTo('#heroImg', { scale: 1.28 }, { scale: 1, ease: 'none',
+    /* Hero scrub targets #heroMedia (video + still together), not the img alone,
+       so the zoom applies to whichever layer is visible. */
+    gsap.fromTo('#heroMedia', { scale: 1.28 }, { scale: 1, ease: 'none',
+      scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: true } });
+    gsap.to('.hero-content', { y: -60, opacity: 0, ease: 'none',
       scrollTrigger: { trigger: '#hero', start: 'top top', end: 'bottom bottom', scrub: true } });
     ScrollTrigger.create({ trigger: '#hero', start: 'top top', end: 'bottom bottom',
       onUpdate: function(self){ showSlide(Math.min(2, Math.floor(self.progress * 3))); } });
