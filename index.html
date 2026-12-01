@@ -98,8 +98,13 @@ header.scrolled.on-dark{background:rgba(53,34,26,.88);color:var(--creme)}
 .hero-pin{height:300vh}
 .hero-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .hero-media{position:absolute;inset:0;overflow:hidden;will-change:transform}
-.hero-media img{width:100%;height:100%;object-fit:cover;will-change:transform;filter:saturate(.92)}
+.hero-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform;filter:saturate(.92);transition:opacity .8s ease,visibility 0s .8s}
 .hero-media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.92)}
+/* per-slide stills sit above the video; only the active slide's visual shows */
+.hero-media .hero-slide-img{opacity:0;visibility:hidden}
+.hero-media .hero-slide-img.on{opacity:1;visibility:visible;transition:opacity .8s ease,visibility 0s 0s}
+/* once the video is actually playing, the fallback still fades out — the video is the visible layer */
+.hero-media.video-on #heroImg{opacity:0;visibility:hidden}
 .hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(17,11,8,.42),rgba(17,11,8,.08) 45%,rgba(17,11,8,.62))}
 .hero-content{position:absolute;inset:0;z-index:2;color:var(--creme);display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) clamp(28px,5vh,64px);max-width:1560px;margin:0 auto}
 .hero-kicker{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
@@ -326,7 +331,7 @@ window.addEventListener('load',function(){setTimeout(done,350);});
 <!-- HERO -->
 <section class="hero-pin" id="hero" data-theme="dark">
   <div class="hero-sticky">
-    <div class="hero-media" id="heroMedia"><video id="heroVideo" poster="images/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="video/hero-pour.webm" type="video/webm"><source src="video/hero-pour.mp4" type="video/mp4"></video><img id="heroImg" src="images/hero.jpg" alt="Barista pouring steamed milk into a cup of coffee at Sixty Bean Café"></div>
+    <div class="hero-media" id="heroMedia"><video id="heroVideo" poster="images/hero.jpg" autoplay muted loop playsinline preload="auto" aria-hidden="true"><source src="video/hero-pour.webm" type="video/webm"><source src="video/hero-pour.mp4" type="video/mp4"></video><img id="heroImg" src="images/hero.jpg" alt="Barista pouring steamed milk into a cup of coffee at Sixty Bean Café"><img class="hero-slide-img" data-slide="1" src="images/pour.jpg" alt="South Indian filter coffee poured high from a brass dabara"><img class="hero-slide-img" data-slide="2" src="images/cafe.jpg" alt="Inside the Sixty Bean café"></div>
     <div class="hero-content">
       <div class="hero-kicker">
         <span class="label">Sixty Bean Café · Hyderabad</span>
@@ -578,16 +583,20 @@ window.addEventListener('load',function(){setTimeout(done,350);});
     sb.textContent = on ? 'SOM: OFF' : 'SOM: ON';
   });
 
-  /* ---------- hero video: real footage; still photo underneath as fallback ---------- */
+  /* ---------- hero video: real footage; still photo is fallback ONLY ---------- */
   var hv = document.getElementById('heroVideo');
+  var heroMedia = document.getElementById('heroMedia');
   if (hv) {
     if (reduce) { try { hv.pause(); } catch (e) {} hv.style.display = 'none'; }
     else {
       var hvOk = false;
-      hv.addEventListener('playing', function(){ hvOk = true; });
-      hv.addEventListener('error', function(){ hv.style.display = 'none'; });
+      /* 'playing' = video is really rendering: fade the still out so the
+         video is the visible layer (the still used to sit on top of it). */
+      hv.addEventListener('playing', function(){ hvOk = true; heroMedia.classList.add('video-on'); });
+      hv.addEventListener('error', function(){ hv.style.display = 'none'; heroMedia.classList.remove('video-on'); });
+      if (hv.readyState >= 3 && !hv.paused) { hvOk = true; heroMedia.classList.add('video-on'); }
       var _hp = hv.play(); if (_hp && _hp.catch) _hp.catch(function(){ /* autoplay blocked: still photo shows */ });
-      setTimeout(function(){ if (!hvOk && hv.readyState < 2) hv.style.display = 'none'; }, 4000);
+      setTimeout(function(){ if (!hvOk && hv.readyState < 2) { hv.style.display = 'none'; heroMedia.classList.remove('video-on'); } }, 4000);
     }
   }
 
@@ -680,9 +689,19 @@ window.addEventListener('load',function(){setTimeout(done,350);});
 
     /* hero: pinned scrub — zoom out, slides swap */
     var slides = document.querySelectorAll('.hero-slide'), idxEl = document.getElementById('heroIdx');
+    var slideImgs = document.querySelectorAll('.hero-slide-img');
     function showSlide(n){
       slides.forEach(function(s,i){ s.classList.toggle('active', i === n); });
+      /* each slide changes the hero VISUAL too, not just the headline:
+         slide 0 = pour video, slide 1 = filter-coffee pour still,
+         slide 2 = café interior still */
+      slideImgs.forEach(function(im){ im.classList.toggle('on', +im.dataset.slide === n); });
       idxEl.textContent = '0' + (n + 1);
+      /* pause the video while a still covers it; resume on slide 0 */
+      if (hv) { try {
+        if (n === 0) { if (typeof hvOk !== 'undefined' && hvOk && hv.paused) hv.play(); }
+        else if (!hv.paused) hv.pause();
+      } catch (e) {} }
     }
     /* Hero scrub targets #heroMedia (video + still together), not the img alone,
        so the zoom applies to whichever layer is visible. */
